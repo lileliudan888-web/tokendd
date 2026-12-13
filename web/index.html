@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>tokendd — Token Due-Diligence Agent</title>
+<style>
+  :root{--bg:#101418;--panel:#171d24;--line:#2a333f;--text:#e8edf2;--muted:#93a1b0;
+        --accent:#3fb97f;--warn:#e0a23c;--bad:#e05c4c;--mono:ui-monospace,SFMono-Regular,Menlo,monospace}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--text);
+       font:16px/1.55 -apple-system,"Segoe UI",Roboto,"Helvetica Neue",sans-serif}
+  header{border-bottom:1px solid var(--line);padding:20px 24px}
+  h1{margin:0;font-size:22px;letter-spacing:.02em}
+  h1 span{color:var(--accent)}
+  header p{margin:4px 0 0;color:var(--muted);font-size:14px}
+  main{max-width:880px;margin:0 auto;padding:24px}
+  form{display:flex;gap:10px;flex-wrap:wrap}
+  input{flex:1;min-width:260px;background:var(--panel);border:1px solid var(--line);
+        color:var(--text);border-radius:8px;padding:12px 14px;font-family:var(--mono);font-size:15px}
+  button{background:var(--accent);border:0;color:#08130d;font-weight:650;
+         border-radius:8px;padding:12px 20px;cursor:pointer;font-size:15px}
+  button.ghost{background:transparent;border:1px solid var(--line);color:var(--text)}
+  button:disabled{opacity:.5;cursor:wait}
+  .hint{color:var(--muted);font-size:13px;margin-top:8px}
+  .card{background:var(--panel);border:1px solid var(--line);border-radius:12px;
+        padding:20px;margin-top:20px}
+  .score{font-size:40px;font-weight:750}
+  .score small{font-size:16px;color:var(--muted);font-weight:500}
+  .verdict{color:var(--muted);margin-left:12px}
+  ul.flags{list-style:none;padding:0;margin:16px 0 0}
+  ul.flags li{padding:9px 0;border-top:1px solid var(--line);font-size:15px}
+  .sev{font-family:var(--mono);font-size:12px;text-transform:uppercase;
+       padding:2px 7px;border-radius:99px;border:1px solid var(--line);margin-right:8px}
+  .sev.high{color:var(--bad)} .sev.medium{color:var(--warn)}
+  .sev.low{color:var(--muted)} .sev.positive{color:var(--accent)}
+  .src{color:var(--muted);font-size:13px}
+  pre{white-space:pre-wrap;word-break:break-word;background:#0b0f13;border:1px solid var(--line);
+      border-radius:12px;padding:18px;font-family:var(--mono);font-size:13px;margin-top:20px}
+  table{width:100%;border-collapse:collapse;font-size:14px;margin-top:12px}
+  td,th{padding:7px 8px;border-top:1px solid var(--line);text-align:left}
+  td.num,th.num{text-align:right;font-family:var(--mono)}
+  .err{color:var(--bad)}
+</style>
+</head>
+<body>
+<header>
+  <h1>token<span>dd</span></h1>
+  <p>Token due-diligence agent — CoinGecko market data + Solana on-chain checks.
+     Every claim carries its evidence and source. Read-only: no wallet, no signing.</p>
+</header>
+<main>
+  <form id="f">
+    <input id="q" placeholder="Ticker (BONK), name, or Solana mint address" autocomplete="off">
+    <button id="go" type="submit">Run diligence</button>
+    <button id="screen" type="button" class="ghost">Long-tail screen</button>
+  </form>
+  <div class="hint">Try BONK, JUP, or paste any SPL mint address.</div>
+  <div id="out"></div>
+</main>
+<script>
+const out = document.getElementById('out');
+const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+async function call(url, render){
+  out.innerHTML = '<div class="card">Fetching live evidence…</div>';
+  try{
+    const r = await fetch(url); const d = await r.json();
+    if(!r.ok) throw new Error(d.error || r.status);
+    render(d);
+  }catch(e){ out.innerHTML = `<div class="card err">Error: ${esc(e.message)}</div>`; }
+}
+document.getElementById('f').addEventListener('submit', e => {
+  e.preventDefault();
+  const q = document.getElementById('q').value.trim();
+  if(!q) return;
+  call('/api/memo?q=' + encodeURIComponent(q), d => {
+    const flags = d.flags.map(f =>
+      `<li><span class="sev ${f.severity}">${f.severity}</span><strong>${esc(f.title)}</strong>
+       — ${esc(f.evidence)} <span class="src">(source: ${esc(f.source)})</span></li>`).join('');
+    out.innerHTML = `<div class="card">
+        <div><span class="score">${d.score}<small>/100</small></span>
+        <span class="verdict">${esc(d.name)} (${esc(d.symbol)}) — ${esc(d.verdict)}</span></div>
+        <ul class="flags">${flags}</ul></div>
+      <pre>${esc(d.memo_markdown)}</pre>`;
+  });
+});
+document.getElementById('screen').addEventListener('click', () => {
+  call('/api/screen', d => {
+    const rows = d.candidates.slice(0,25).map(c =>
+      `<tr><td>${esc(c.symbol)}</td><td>${esc(c.name)}</td><td class="num">#${c.rank ?? '—'}</td>
+       <td class="num">$${(c.market_cap_usd/1e6).toFixed(1)}M</td>
+       <td class="num">$${(c.volume_24h_usd/1e6).toFixed(2)}M</td>
+       <td class="num">${(c.volume_to_mcap*100).toFixed(1)}%</td></tr>`).join('');
+    out.innerHTML = `<div class="card"><strong>Long-tail screen</strong>
+      <span class="src">mcap ≤ $${d.criteria.max_mcap_usd/1e6}M · 24h volume ≥ $${d.criteria.min_volume_usd/1e3}K
+      · ${d.count} candidates, ranked by turnover</span>
+      <table><tr><th>Symbol</th><th>Name</th><th class="num">Rank</th><th class="num">Mcap</th>
+      <th class="num">Vol 24h</th><th class="num">Vol/Mcap</th></tr>${rows}</table></div>`;
+  });
+});
+</script>
+</body>
+</html>
