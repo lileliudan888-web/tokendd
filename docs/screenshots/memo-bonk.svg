@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="540" viewBox="0 0 960 540" font-family="ui-monospace,Menlo,Consolas,monospace">
+<rect width="960" height="540" fill="#0d1117"/><rect width="960" height="6" fill="#3fb97f"/>
+<text x="48" y="84" font-size="34" font-weight="700" fill="#ffffff">$ python3 app.py memo BONK</text>
+<text x="48" y="150" font-size="22" fill="#c9d4e0">Verdict: 52/100 — High risk</text>
+<text x="48" y="192" font-size="22" fill="#c9d4e0">Price $0.00000189 · Market cap $166.25M</text>
+<text x="48" y="234" font-size="22" fill="#c9d4e0">24h volume $10.36M · Turnover 6.23%</text>
+<text x="48" y="276" font-size="22" fill="#c9d4e0">From ATH -96.8% · 30d max drawdown -40.2%</text>
+<text x="48" y="344" font-size="20" fill="#3fb97f">Live run, 2026-12-13. Every number comes from CoinGecko:</text>
+<text x="48" y="378" font-size="20" fill="#3fb97f">search, coin, and 30-day market_chart endpoints.</text>
+<text x="48" y="486" font-size="16" fill="#93a1b0">Powered by CoinGecko · on-chain checks via Solana JSON-RPC (read-only)</text>
+</svg>

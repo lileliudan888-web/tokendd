@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="540" viewBox="0 0 960 540" font-family="ui-monospace,Menlo,Consolas,monospace">
+<rect width="960" height="540" fill="#0d1117"/><rect width="960" height="6" fill="#3fb97f"/>
+<text x="48" y="76" font-size="30" font-weight="700" fill="#ffffff">Evidence-linked risk flags (BONK)</text>
+<text x="48" y="138" font-size="19" fill="#e05c4c">[high]     Deep below all-time high — -96.7% (coingecko coin)</text>
+<text x="48" y="182" font-size="19" fill="#e0a23c">[medium]   Severe 30d drawdown — -40.2% (market_chart 30d)</text>
+<text x="48" y="226" font-size="19" fill="#e0a23c">[medium]   No public GitHub repo listed (coingecko coin)</text>
+<text x="48" y="270" font-size="19" fill="#93a1b0">[info]     Holder concentration unavailable — RPC rate-limited</text>
+<text x="48" y="314" font-size="19" fill="#3fb97f">[positive] Active turnover — 5.9% of market cap (coingecko coin)</text>
+<text x="48" y="392" font-size="19" fill="#c9d4e0">Deterministic scoring: start 70 · high -18 · medium -9 · low -3 · positive +6</text>
+<text x="48" y="432" font-size="19" fill="#c9d4e0">Mint / freeze authority renounced on-chain (Solana getAccountInfo)</text>
+<text x="48" y="500" font-size="16" fill="#93a1b0">Powered by CoinGecko · every flag cites its metric and source</text>
+</svg>

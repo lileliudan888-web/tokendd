@@ -10,6 +10,14 @@ long-tail problem: thousands of small-cap tokens, no analyst coverage.
 tokendd screens that universe for real turnover, then deep-dives one
 token at a time with market data *and* on-chain evidence.
 
+## Screenshots
+
+![tokendd memo BONK — live run](docs/screenshots/memo-bonk.svg)
+
+![Evidence-linked risk flags](docs/screenshots/flags.svg)
+
+![Long-tail screen](docs/screenshots/screen.svg)
+
 ## How it works
 
 ```
@@ -106,6 +114,11 @@ web/index.html       single-page UI
 tests/               offline unit tests
 examples/            live-generated sample memo + screen output
 ```
+
+## Attribution
+
+Market data is **Powered by [CoinGecko](https://www.coingecko.com)**
+(CoinGecko API). On-chain data comes from public Solana JSON-RPC.
 
 ## Disclaimer
 

@@ -58,6 +58,10 @@
   <div class="hint">Try BONK, JUP, or paste any SPL mint address.</div>
   <div id="out"></div>
 </main>
+<footer style="max-width:880px;margin:0 auto;padding:0 24px 28px;color:var(--muted);font-size:13px">
+  Market data <a href="https://www.coingecko.com" style="color:var(--accent)">Powered by CoinGecko</a>
+  · On-chain data: Solana public JSON-RPC (read-only).
+</footer>
 <script>
 const out = document.getElementById('out');
 const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));

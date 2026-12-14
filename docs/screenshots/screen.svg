@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="540" viewBox="0 0 960 540" font-family="ui-monospace,Menlo,Consolas,monospace">
+<rect width="960" height="540" fill="#0d1117"/><rect width="960" height="6" fill="#3fb97f"/>
+<text x="48" y="76" font-size="30" font-weight="700" fill="#ffffff">$ python3 app.py screen</text>
+<text x="48" y="122" font-size="19" fill="#93a1b0">Long-tail screen · mcap ≤ $50M · 24h volume ≥ $100K · 93 candidates</text>
+<text x="48" y="176" font-size="20" fill="#c9d4e0">EDEN   OpenEden        #482   $33.8M   vol $79.6M   235.3%</text>
+<text x="48" y="220" font-size="20" fill="#c9d4e0">BARD   Lombard         #486   $33.2M   vol $51.6M   155.5%</text>
+<text x="48" y="264" font-size="20" fill="#c9d4e0">ZETA   ZetaChain       #407   $44.3M   vol $45.2M   101.9%</text>
+<text x="48" y="330" font-size="19" fill="#3fb97f">Ranked by turnover — small caps with real trading activity,</text>
+<text x="48" y="364" font-size="19" fill="#3fb97f">ready for a one-token deep dive with memo.</text>
+<text x="48" y="500" font-size="16" fill="#93a1b0">Powered by CoinGecko · GET /coins/markets</text>
+</svg>
